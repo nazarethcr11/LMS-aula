@@ -44,8 +44,8 @@ export function NavUser() {
             }
           >
             <Avatar className="size-8 rounded-lg grayscale">
-              <AvatarImage src={session?.user.image ?? `https://avatar.vercel.sh/${session?.user.email}`} alt={session?.user.name} />
-              <AvatarFallback className="rounded-lg">{session?.user.name?.charAt(0) ?? 'U'}</AvatarFallback>
+              {session?.user.image && <AvatarImage src={session.user.image} alt="" />}
+              <AvatarFallback className="rounded-lg">{(session?.user.name || session?.user.email || "U").charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">{ session?.user.name && session?.user.name.length > 0 ? session?.user.name : session?.user.email.split("@")[0] }</span>
@@ -65,8 +65,8 @@ export function NavUser() {
               <DropdownMenuLabel className="p-0 font-normal">
                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                   <Avatar className="size-8">
-                    <AvatarImage src={session?.user.image ?? `https://avatar.vercel.sh/${session?.user.email}`} alt={session?.user.name} />
-                    <AvatarFallback className="rounded-lg">{session?.user.name?.charAt(0) ?? 'U'}</AvatarFallback>
+                    {session?.user.image && <AvatarImage src={session.user.image} alt="" />}
+                    <AvatarFallback className="rounded-lg">{(session?.user.name || session?.user.email || "U").charAt(0).toUpperCase()}</AvatarFallback>
                   </Avatar>
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <span className="truncate font-medium">{ session?.user.name && session?.user.name.length > 0 ? session?.user.name : session?.user.email.split("@")[0] }</span>
@@ -96,7 +96,7 @@ export function NavUser() {
                   href="/admin"
                 >
                   <LayoutDashboardIcon/>
-                  Dashboard
+                  Panel de administración
                 </Link>
               }
               />

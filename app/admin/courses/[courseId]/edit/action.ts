@@ -36,12 +36,12 @@ Promise<ApiResponse> {
         if (decision.reason.isRateLimit()) {
             return {
                 status: "error",
-                message: "Too many requests. Please try again later.",
+                message: "Demasiados intentos. Espera un minuto y vuelve a probar.",
             };
         }else{
             return {
             status: "error",
-            message: "Looks like you are a bot. If you are not, please contact support.",
+            message: "Detectamos actividad automática. Si no eres un bot, contacta con soporte.",
         };
         }
     }
@@ -50,7 +50,7 @@ Promise<ApiResponse> {
         if(!result.success){
             return {
                 status: "error",
-                message: "Invalid form data",
+                message: "Revisa los datos del formulario",
             }
         }
 
@@ -65,13 +65,13 @@ Promise<ApiResponse> {
 
         return {
             status: "success",
-            message: "Course updated successfully",
+            message: "Curso actualizado correctamente",
         }
     }
     catch{
         return {
             status: "error",
-            message: "Failed to update course",
+            message: "Error al actualizar el curso",
         }
     }
 }
@@ -86,7 +86,7 @@ export async function reorderLessons(
         if(!lessons || lessons.length === 0){
             return {
                 status: "error",
-                message: "No lessons to reorder",
+                message: "No hay lecciones para ordenar",
             }
         }
         const updates = lessons.map((lesson) =>  prisma.lesson.update({
@@ -106,12 +106,12 @@ export async function reorderLessons(
 
         return {
             status: "success",
-            message: "Lessons reordered successfully",
+            message: "Lecciones ordenadas correctamente",
         }
     }catch{
         return {
             status: "error",
-            message: "Failed to reorder lessons",
+            message: "Error al ordenar las lecciones",
         }
     }
 }
@@ -123,7 +123,7 @@ export async function reorderChapters(courseId: string, chapters: { id: string; 
         if(!chapters || chapters.length === 0){
             return {
                 status: "error",
-                message: "No chapters to reorder",
+                message: "No hay capítulos para ordenar",
             }
         }
         const updates = chapters.map((chapter) =>  prisma.chapter.update({
@@ -143,12 +143,12 @@ export async function reorderChapters(courseId: string, chapters: { id: string; 
 
         return {
             status: "success",
-            message: "Chapters reordered successfully",
+            message: "Capítulos ordenados correctamente",
         }
     }catch{
         return {
             status: "error",
-            message: "Failed to reorder chapters",
+            message: "Error al ordenar los capítulos",
         }
     }
 }
@@ -160,7 +160,7 @@ export async function createChapter(values: ChapterSchemaType): Promise<ApiRespo
         if(!result.success){
             return {
                 status: "error",
-                message: "Invalid form data",
+                message: "Revisa los datos del formulario",
             }
         }
 
@@ -190,13 +190,13 @@ export async function createChapter(values: ChapterSchemaType): Promise<ApiRespo
 
         return {
             status: "success",
-            message: "Chapter created successfully",
+            message: "Capítulo creado correctamente",
         }
 
     }catch{
         return {
             status: "error",
-            message: "Failed to create chapter",
+            message: "Error al crear el capítulo",
         }
     }
 }
@@ -208,7 +208,7 @@ export async function createLesson(values: LessonSchemaType): Promise<ApiRespons
         if(!result.success){
             return {
                 status: "error",
-                message: "Invalid form data",
+                message: "Revisa los datos del formulario",
             }
         }
 
@@ -241,13 +241,13 @@ export async function createLesson(values: LessonSchemaType): Promise<ApiRespons
 
         return {
             status: "success",
-            message: "Lesson created successfully",
+            message: "Lección creada correctamente",
         }
 
     }catch{
         return {
             status: "error",
-            message: "Failed to create lesson",
+            message: "Error al crear la lección",
         }
     }
 }
@@ -276,7 +276,7 @@ export async function deleteLesson({chapterId, courseId, lessonId}: {chapterId: 
         if(!chapterWithLessons){
             return {
                 status: "error",
-                message: "Chapter not found",
+                message: "Capítulo no encontrado",
             };
         }
         const leassons = chapterWithLessons.lessons;
@@ -285,7 +285,7 @@ export async function deleteLesson({chapterId, courseId, lessonId}: {chapterId: 
         if(!lessonToDelete){
             return {
                 status: "error",
-                message: "Lesson not found",
+                message: "Lección no encontrada",
             };
         }
 
@@ -314,13 +314,13 @@ export async function deleteLesson({chapterId, courseId, lessonId}: {chapterId: 
         revalidatePath(`/admin/courses/${courseId}/edit`);
         return {
             status: "success",
-            message: "Lesson deleted successfully",
+            message: "Lección eliminada correctamente",
         };
     }
     catch{
         return {
             status: "error",
-            message: "Failed to delete lesson",
+            message: "Error al eliminar la lección",
         };
     }
 }
@@ -350,7 +350,7 @@ export async function deleteChapter({chapterId, courseId}: {chapterId: string; c
         if(!courseWithChapters){
             return {
                 status: "error",
-                message: "Course not found",
+                message: "Curso no encontrado",
             };
         }
         const chapters = courseWithChapters.chapter;
@@ -359,7 +359,7 @@ export async function deleteChapter({chapterId, courseId}: {chapterId: string; c
         if(!chapterToDelete){
             return {
                 status: "error",
-                message: "Chapter not found",
+                message: "Capítulo no encontrado",
             };
         }
 
@@ -387,13 +387,13 @@ export async function deleteChapter({chapterId, courseId}: {chapterId: string; c
         revalidatePath(`/admin/courses/${courseId}/edit`);
         return {
             status: "success",
-            message: "Chapter deleted successfully",
+            message: "Capítulo eliminado correctamente",
         };
     }
     catch{
         return {
             status: "error",
-            message: "Failed to delete chapter",
+            message: "Error al eliminar el capítulo",
         };
     }
 }

@@ -39,7 +39,7 @@ export function NewLessonModal({ courseId, chapterId }: { courseId: string; chap
       const {data:result, error} = await tryCatch(createLesson(values));
 
       if (error){
-        toast.error("An unexpected error occurred while creating the lesson");
+        toast.error("Error al crear la lección");
         return;
       }
 

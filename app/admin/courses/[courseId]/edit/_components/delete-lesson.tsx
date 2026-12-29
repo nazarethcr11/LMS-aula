@@ -17,7 +17,7 @@ export function DeleteLesson({chapterId, courseId, lessonId}: {chapterId: string
             })
             );
             if (error){
-                toast.error("An unexpected error occurred while deleting the lesson");
+                toast.error("Error al eliminar la lección");
                 return;
             }
 
@@ -40,7 +40,7 @@ export function DeleteLesson({chapterId, courseId, lessonId}: {chapterId: string
             </AlertDialogTrigger>
             <AlertDialogContent>
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Estas seguro de que quieres eliminar esta lección?</AlertDialogTitle>
+                    <AlertDialogTitle>¿Estás seguro de que quieres eliminar esta lección?</AlertDialogTitle>
                     <AlertDialogDescription>
                         Esta acción no se puede deshacer.
                     </AlertDialogDescription>

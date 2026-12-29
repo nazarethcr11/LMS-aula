@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Label } from "@/components/ui/label"
+import { categoryLabel, statusLabel } from "@/lib/labels"
 import {
   Select,
   SelectContent,
@@ -58,6 +59,14 @@ export const schema = z.object({
   instructor: z.string(),
 })
 
+const columnLabels: Record<string, string> = {
+  category: "Categoría",
+  status: "Estado",
+  students: "Estudiantes",
+  price: "Precio",
+  instructor: "Instructor",
+}
+
 const columns: ColumnDef<z.infer<typeof schema>>[] = [
   {
     accessorKey: "title",
@@ -77,7 +86,7 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
     header: "Categoría",
     cell: ({ row }) => (
       <Badge variant="outline" className="px-1.5 text-muted-foreground">
-        {row.original.category}
+        {categoryLabel(row.original.category)}
       </Badge>
     ),
   },
@@ -91,7 +100,7 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
         ) : (
           <LoaderIcon />
         )}
-        {row.original.status}
+        {statusLabel(row.original.status)}
       </Badge>
     ),
   },
@@ -157,11 +166,10 @@ export function DataTable({ data }: { data: z.infer<typeof schema>[] }) {
               .map((column) => (
                 <DropdownMenuCheckboxItem
                   key={column.id}
-                  className="capitalize"
                   checked={column.getIsVisible()}
                   onCheckedChange={(value) => column.toggleVisibility(!!value)}
                 >
-                  {column.id}
+                  {columnLabels[column.id] ?? column.id}
                 </DropdownMenuCheckboxItem>
               ))}
           </DropdownMenuContent>

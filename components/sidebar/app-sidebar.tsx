@@ -19,7 +19,7 @@ import Link from "next/link"
 const data = {
   navMain: [
     {
-      title: "Dashboard",
+      title: "Resumen",
       url: "/admin",
       icon: (
         <LayoutDashboardIcon
@@ -27,7 +27,7 @@ const data = {
       ),
     },
     {
-      title: "Courses",
+      title: "Cursos",
       url: "/admin/courses",
       icon: (
         <ListIcon

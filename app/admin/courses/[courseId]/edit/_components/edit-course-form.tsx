@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2, PlusIcon, SparkleIcon } from "lucide-react";
+import { categoryLabel, labelItems, levelLabel, statusLabel } from "@/lib/labels";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import slugify from "slugify";
@@ -64,7 +65,7 @@ export function EditCourseForm({data}:iAppProps) {
         )
 
         if (error) {
-            toast.error("Error al crear el curso.");
+            toast.error("Error al actualizar el curso.");
             return;
         }
         if (result.status === "success") {
@@ -218,14 +219,14 @@ export function EditCourseForm({data}:iAppProps) {
                         Categoría
                     </FieldLabel>
 
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} items={labelItems(courseCategory, categoryLabel)}>
                         <SelectTrigger className="w-full">
                             <SelectValue placeholder="Selecciona una categoría" />
                         </SelectTrigger>
                         <SelectContent>
                             {courseCategory.map((category) => (
                                 <SelectItem key={category} value={category}>
-                                    {category}
+                                    {categoryLabel(category)}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -247,14 +248,14 @@ export function EditCourseForm({data}:iAppProps) {
                         Nivel
                     </FieldLabel>
 
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} items={labelItems(courseLevel, levelLabel)}>
                         <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Selecciona una categoría" />
+                            <SelectValue placeholder="Selecciona un nivel" />
                         </SelectTrigger>
                         <SelectContent>
                             {courseLevel.map((category) => (
                                 <SelectItem key={category} value={category}>
-                                    {category}
+                                    {levelLabel(category)}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -325,14 +326,14 @@ export function EditCourseForm({data}:iAppProps) {
                         Estado del curso
                     </FieldLabel>
 
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} items={labelItems(courseStatus, statusLabel)}>
                         <SelectTrigger className="w-full">
                             <SelectValue placeholder="Selecciona un estado" />
                         </SelectTrigger>
                         <SelectContent>
                             {courseStatus.map((category) => (
                                 <SelectItem key={category} value={category}>
-                                    {category}
+                                    {statusLabel(category)}
                                 </SelectItem>
                             ))}
                         </SelectContent>

@@ -17,7 +17,7 @@ export function DeleteChapter({chapterId, courseId}: {chapterId: string; courseI
             })
             );
             if (error){
-                toast.error("An unexpected error occurred while deleting the chapter");
+                toast.error("Error al eliminar el capítulo");
                 return;
             }
 
@@ -40,7 +40,7 @@ export function DeleteChapter({chapterId, courseId}: {chapterId: string; courseI
             </AlertDialogTrigger>
             <AlertDialogContent>
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Estas seguro de que quieres eliminar este capítulo?</AlertDialogTitle>
+                    <AlertDialogTitle>¿Estás seguro de que quieres eliminar este capítulo?</AlertDialogTitle>
                     <AlertDialogDescription>
                         Esta acción no se puede deshacer.
                     </AlertDialogDescription>

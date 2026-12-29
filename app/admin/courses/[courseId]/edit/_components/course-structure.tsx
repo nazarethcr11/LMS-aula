@@ -219,7 +219,7 @@ export function CourseStructure({data}: iAppProps) {
         <DndContext collisionDetection={rectIntersection} onDragEnd={handleDragEnd} sensors={sensors}>
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between border-b borde-border">
-                    <CardTitle>Capitulos</CardTitle>
+                    <CardTitle>Capítulos</CardTitle>
                     <NewChapterModal courseId={data.id}/>
                 </CardHeader>
                 <CardContent className="p-4 space-y-2">

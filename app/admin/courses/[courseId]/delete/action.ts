@@ -31,12 +31,12 @@ export async function deleteCourse(courseId: string): Promise<ApiResponse> {
             if (decision.reason.isRateLimit()) {
                 return {
                     status: "error",
-                    message: "Too many requests. Please try again later.",
+                    message: "Demasiados intentos. Espera un minuto y vuelve a probar.",
                 };
             }else{
                 return {
                 status: "error",
-                message: "Looks like you are a bot. If you are not, please contact support.",
+                message: "Detectamos actividad automática. Si no eres un bot, contacta con soporte.",
             };
             }
         }

@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useConstructUrl } from "@/hooks/use-construct-url";
+import { levelLabel } from "@/lib/labels";
 import { ArrowRight, EyeIcon, MoreVerticalIcon, PencilIcon, School, TimerIcon, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -64,7 +65,7 @@ export function AdminCourseCard({ data }: iAppProps) {
                 </DropdownMenuContent>
             </DropdownMenu>
         </div>
-        <Image src={thumbnailUrl} alt="Thumbnail Url" width={100} height={70} 
+        <Image src={thumbnailUrl} alt="" width={100} height={70} 
         className="w-full rounded-t-lg aspect-video h-full object-cover" />
 
         <CardContent className="p-4">
@@ -86,7 +87,7 @@ export function AdminCourseCard({ data }: iAppProps) {
                 <div className="flex items-center gap-x-2">
                     <School className="size-4 rounded-md text-primary bg-primary/10" />
                     <p className="text-sm text-muted-foreground">
-                        {data.level}
+                        {levelLabel(data.level)}
                     </p>
                 </div>
             </div>

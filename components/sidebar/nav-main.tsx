@@ -26,12 +26,12 @@ export function NavMain({
         <SidebarMenu>
           <SidebarMenuItem className="flex items-center gap-2">
             <SidebarMenuButton
-              tooltip="Quick Create"
+              tooltip="Crear curso"
               className="min-w-8 bg-primary text-primary-foreground duration-200 ease-linear hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground"
               render={
                 <Link href="/admin/courses/create">
                   <CirclePlusIcon />
-                  <span>Quick Create</span>
+                  <span>Crear curso</span>
                 </Link>
               }
             />

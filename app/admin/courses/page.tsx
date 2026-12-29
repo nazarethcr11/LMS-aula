@@ -9,9 +9,9 @@ export default function CoursePage(){
     return(
         <>
         <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold">Your Courses</h1>
+            <h1 className="text-2xl font-bold">Cursos</h1>
             <Link className={buttonVariants()} href="/admin/courses/create">
-            Create Course
+            Crear curso
             </Link>
 
             </div>
@@ -29,7 +29,7 @@ async function RenderCourses(){
     return(
         <>
         {data.length === 0 ? (
-                <EmptyState title="No se encontraron cursos" description="Inicia creando un nuevo curso." buttonText="Crear Curso" href="/admin/courses/create"/>
+                <EmptyState title="No se encontraron cursos" description="Inicia creando un nuevo curso." buttonText="Crear curso" href="/admin/courses/create"/>
             ):(
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
                 {data.map((course) => (

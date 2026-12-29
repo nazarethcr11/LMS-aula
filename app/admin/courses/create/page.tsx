@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, Loader2, PlusIcon, SparkleIcon } from "lucide-react";
+import { categoryLabel, labelItems, levelLabel, statusLabel } from "@/lib/labels";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -94,7 +95,7 @@ const router = useRouter();
           <ArrowLeft className="size-4" />
         </Link>
 
-        <h1 className="text-2xl font-bold">Create Course</h1>
+        <h1 className="text-2xl font-bold">Crear curso</h1>
       </div>
 
       <Card className="mt-6">
@@ -249,14 +250,14 @@ const router = useRouter();
                         Categoría
                     </FieldLabel>
 
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} items={labelItems(courseCategory, categoryLabel)}>
                         <SelectTrigger className="w-full">
                             <SelectValue placeholder="Selecciona una categoría" />
                         </SelectTrigger>
                         <SelectContent>
                             {courseCategory.map((category) => (
                                 <SelectItem key={category} value={category}>
-                                    {category}
+                                    {categoryLabel(category)}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -278,14 +279,14 @@ const router = useRouter();
                         Nivel
                     </FieldLabel>
 
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} items={labelItems(courseLevel, levelLabel)}>
                         <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Selecciona una categoría" />
+                            <SelectValue placeholder="Selecciona un nivel" />
                         </SelectTrigger>
                         <SelectContent>
                             {courseLevel.map((category) => (
                                 <SelectItem key={category} value={category}>
-                                    {category}
+                                    {levelLabel(category)}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -356,14 +357,14 @@ const router = useRouter();
                         Estado del curso
                     </FieldLabel>
 
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} items={labelItems(courseStatus, statusLabel)}>
                         <SelectTrigger className="w-full">
                             <SelectValue placeholder="Selecciona un estado" />
                         </SelectTrigger>
                         <SelectContent>
                             {courseStatus.map((category) => (
                                 <SelectItem key={category} value={category}>
-                                    {category}
+                                    {statusLabel(category)}
                                 </SelectItem>
                             ))}
                         </SelectContent>

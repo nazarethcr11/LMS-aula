@@ -39,7 +39,7 @@ export function NewChapterModal({ courseId }: { courseId: string }) {
       const {data:result, error} = await tryCatch(createChapter(values));
 
       if (error){
-        toast.error("An unexpected error occurred while creating the chapter");
+        toast.error("Error al crear el capítulo");
         return;
       }
 

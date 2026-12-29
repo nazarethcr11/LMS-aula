@@ -32,12 +32,12 @@ export async function CreateCourse(values: CourseSchemaType): Promise<ApiRespons
         if (decision.reason.isRateLimit()) {
             return {
                 status: "error",
-                message: "Too many requests. Please try again later.",
+                message: "Demasiados intentos. Espera un minuto y vuelve a probar.",
             };
         }else{
             return {
             status: "error",
-            message: "Looks like you are a bot. If you are not, please contact support.",
+            message: "Detectamos actividad automática. Si no eres un bot, contacta con soporte.",
         };
         }
     }
@@ -46,7 +46,7 @@ export async function CreateCourse(values: CourseSchemaType): Promise<ApiRespons
     if (!validation.success) {
         return {
             status: "error",
-            message: "Invalid form data",
+            message: "Revisa los datos del formulario",
         }
     }
     await prisma.course.create({
@@ -57,12 +57,12 @@ export async function CreateCourse(values: CourseSchemaType): Promise<ApiRespons
     });
     return {
         status: "success",
-        message: "Course created successfully",
+        message: "Curso creado correctamente",
     };
   } catch {
     return {
         status: "error",
-        message: "Failed to create course",
+        message: "Error al crear el curso",
     };
   }
 }

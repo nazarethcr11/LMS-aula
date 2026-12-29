@@ -22,7 +22,7 @@ export default function DeleteCoursePage() {
           )
     
           if (error) {
-            toast.error("Error al crear el curso.");
+            toast.error("Error al eliminar el curso.");
             return;
           }
           if (result.status === "success") {
