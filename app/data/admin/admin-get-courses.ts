@@ -1,0 +1,25 @@
+import { prisma } from "@/lib/db";
+import { requiredAdmin } from "./required-admin";
+
+export async function adminGetCourses() {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await requiredAdmin();
+    const data = await prisma.course.findMany({
+        orderBy: {
+            createdAt: "desc",
+        },
+        select: {
+            id: true,
+            title: true,
+            smallDescription: true,
+            duration: true,
+            level: true,
+            price: true,
+            fileKey: true,
+            slug: true,
+        }
+    });
+    return data;
+}
+
+export type AdminGetCoursesType = Awaited<ReturnType<typeof adminGetCourses>>[0];
